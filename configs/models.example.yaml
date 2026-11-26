@@ -1,0 +1,19 @@
+# Copy to configs/models.yaml and adjust for the server you are measuring.
+model: qwen3-8b-q4_k_m
+base_url: http://127.0.0.1:8080
+runs: 3
+warmup: 1
+
+suites:
+  - name: short-qa
+    max_tokens: 128
+    temperature: 0.0
+    prompts:
+      - "Explain the difference between TCP and UDP in two sentences."
+      - "What does idempotent mean in infrastructure automation?"
+
+  - name: long-generation
+    max_tokens: 512
+    temperature: 0.0
+    prompts:
+      - "Write a Python function that retries an HTTP request with exponential backoff and jitter. Include type hints."
